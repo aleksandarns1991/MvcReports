@@ -1,0 +1,17 @@
+﻿@model Report
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h3> Delete report </h3>
+
+<br />
+
+<form asp-action="Delete" method="post" class="form-control no-border">
+    <p>
+        Are you sure that you want to delete report <b> @Model.Title </b> ?    
+   </p>
+
+   <input type="submit" value="Delete" class="btn btn-primary"/>
+</form>

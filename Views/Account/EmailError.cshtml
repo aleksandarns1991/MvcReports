@@ -1,0 +1,14 @@
+@using MvcReports.ViewModels
+
+@model EmailErrorViewModel
+
+@{
+    ViewBag.Title = "E-mail error";
+}
+
+<h3> Error  </h3>
+
+<br />
+
+<b> Warning: </b>
+<p> An error has occured during sending a reset password linkL @Model.ErrorMessage  </p>

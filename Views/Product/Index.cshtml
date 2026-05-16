@@ -1,0 +1,60 @@
+@using MvcReports.ViewModels
+
+@model ProductViewModel
+
+@{
+    ViewBag.Title = "Products";
+}
+
+<h3> Products </h3>
+
+<br />
+
+<a asp-action="Create" asp-route-reportID="@Model.ReportID" class="btn btn-primary"> Create </a>
+
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th> ID </th>
+            <th> Report ID </th>
+            <th> Product ID </th>
+            <th> Title </th>
+            <th> Quantity </th>
+            <th> Price </th>
+            <th> Edit </th>
+            <th> Delete </th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach(var product in Model.Products)
+        {
+            <tr>
+                <td> @product.ID </td>
+                <td> @product.ReportID </td>
+                <td> @product.ProductID </td>
+                <td> @product.Title </td>
+                <td> @product.Quantity </td>
+                <td> @product.Price </td>
+                
+                <td>  
+                    <a asp-action="Edit" asp-route-id="@product.ID" class="btn btn-primary"> Edit </a>
+                </td>
+
+                <td>
+                    <a asp-action="Delete" asp-route-id="@product.ID" class="btn btn-secondary"> Delete </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+<strong> Total value: @Model.Total RSD, Count: @Model.Count </strong>
+
+<br />
+
+<a asp-controller="Report" asp-action="Index" class="btn btn-secondary"> Go back </a>

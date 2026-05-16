@@ -1,0 +1,25 @@
+﻿@model ApplicationUser
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h3> Delete user </h3>
+
+<br />
+
+<form asp-action="Delete" method="post" class="form-control no-border">
+    <div class="mb-3">
+        <p>
+            Are you sure you want to remove user <b> @Model.FirstName @Model.LastName </b> ?
+        </p>
+    </div>
+
+    <input type="submit" value="Delete" class="btn btn-primary"/>
+</form>
+
+<style>
+    .form-control{
+        border:none;
+    }
+</style>

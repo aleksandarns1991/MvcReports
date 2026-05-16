@@ -1,0 +1,16 @@
+﻿@model Product
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h3> Delete product </h3>
+
+<br />
+
+<form asp-action="Delete" method="post" class="form-control no-border">    
+    <strong> Warning: </strong>
+    <br />
+    <p> You are about to remove product @Model.Title. Proceed ? </p>
+    <input type="submit" value="Delete" class="btn btn-primary"/>
+</form>

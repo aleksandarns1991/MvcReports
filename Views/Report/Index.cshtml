@@ -1,0 +1,101 @@
+@using MvcReports.ViewModels
+
+@model ReportViewModel
+
+@{
+    ViewBag.Title = "Reports";
+}
+
+<h3> Report list </h3>
+
+<br />
+
+<div class="d-flex justify-content-between align-items-center">
+
+    <a asp-action="Create" class="btn btn-primary">
+        Create report
+    </a>
+
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <input type="submit" value="Logout" class="btn btn-link" />
+    </form>
+</div>
+
+<br />
+
+<form asp-action="Index" method="get" class="form-control no-border">
+<div class="mb-4 d-flex align-items-center gap-2">
+    <label class="form-label mb-0">Month:</label>    
+    <select name="month" asp-items="@Html.GetEnumSelectList<Month>()" asp-for="CurrentMonth" class="form-select"></select>
+    <input type="submit" value="Show" class="btn btn-primary"/>
+</div>
+</form>
+
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Store</th>
+            <th>Created</th>
+            <th>Reported</th>
+            <th>Paid</th>
+            <th>Products</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var report in Model.Reports)
+        {
+            <tr>
+                <td>@report.ID</td>
+                <td>@report.Title</td>
+                <td>@report.StoreNumber</td>
+                <td>@report.CreatedAt</td>
+
+                <td>
+                    <input type="checkbox"
+                           checked="@report.IsReported"
+                           class="form-check-input"
+                           disabled />
+                </td>
+
+                <td>
+                    <input type="checkbox"
+                           checked="@report.IsPaid"
+                           class="form-check-input"
+                           disabled />
+                </td>
+
+                <td>
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       asp-route-reportID="@report.ID"
+                       class="btn btn-primary">
+                        Show
+                    </a>
+                </td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@report.ID"
+                       class="btn btn-secondary">
+                        Edit
+                    </a>
+                </td>
+
+                <td>
+                    <a asp-action="Delete"
+                       asp-route-id="@report.ID"
+                       class="btn btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
